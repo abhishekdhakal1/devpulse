@@ -2,57 +2,42 @@ import { Bookmark, Code2, Newspaper, TrendingUp } from 'lucide-react';
 import { formatCompact, getLanguageColor } from '../utils.js';
 
 const ACCENTS = {
-  blue: {
-    icon: 'bg-blue-50 text-blue-500 border-blue-100',
-    glow: 'from-blue-500/5',
-  },
-  pink: {
-    icon: 'bg-pink-50 text-pink-500 border-pink-100',
-    glow: 'from-pink-500/5',
-  },
-  indigo: {
-    icon: 'bg-indigo-50 text-indigo-500 border-indigo-100',
-    glow: 'from-indigo-500/5',
-  },
-  yellow: {
-    icon: 'bg-yellow-50 text-yellow-600 border-yellow-100',
-    glow: 'from-yellow-500/5',
-  },
+  blue: 'border-blue-100 bg-brand-soft text-brand',
+  coral: 'border-red-100 bg-coral-soft text-coral',
+  yellow: 'border-yellow-200 bg-sun-soft text-amber-600',
+  navy: 'border-slate-200 bg-canvas text-ink',
 };
 
-function StatCard({ icon: Icon, label, value, detail, accent = 'blue', loading = false }) {
-  const tone = ACCENTS[accent] ?? ACCENTS.blue;
+function StatCard({ icon: Icon, label, value, detail, accent = 'blue', loading = false, valueClassName = '' }) {
   return (
-    <div className="group relative overflow-hidden rounded-[2rem] border border-white bg-white/70 p-5 shadow-xl shadow-slate-200/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-200/60 sm:p-6">
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${tone.glow} via-transparent to-transparent`}
-      />
-      <div className="relative flex items-start justify-between gap-4">
-        <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">
-            {label}
-          </p>
-          {loading ? (
-            <>
-              <span className="dp-skeleton mt-2 block h-8 w-16" aria-hidden="true" />
-              <span className="dp-skeleton mt-2 block h-4 w-28" aria-hidden="true" />
-            </>
-          ) : (
-            <>
-              <p className="mt-2 break-words text-2xl font-black tracking-tight text-[#2D3142] sm:text-3xl">
-                {value}
-              </p>
-              <p className="mt-1 text-xs font-bold text-slate-400">{detail}</p>
-            </>
-          )}
+    <div className="group relative overflow-hidden rounded-3xl border border-line bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-100 hover:shadow-card-hover sm:p-6">
+      <div className="relative">
+        <div className="flex items-start justify-between gap-3">
+          <p className="pt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">{label}</p>
+          <span
+            aria-hidden="true"
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${ACCENTS[accent] ?? ACCENTS.blue}`}
+          >
+            <Icon className="h-5 w-5" strokeWidth={2.4} />
+          </span>
         </div>
-        <span
-          aria-hidden="true"
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-110 ${tone.icon}`}
-        >
-          <Icon className="h-6 w-6" strokeWidth={2.5} />
-        </span>
+        {loading ? (
+          <>
+            <span className="dp-skeleton mt-2 block h-8 w-16" aria-hidden="true" />
+            <span className="dp-skeleton mt-2 block h-4 w-28" aria-hidden="true" />
+          </>
+        ) : (
+          <>
+            <p
+              className={`mt-2 break-words font-extrabold tracking-tight text-ink ${
+                valueClassName || 'text-2xl sm:text-[1.65rem]'
+              }`}
+            >
+              {value}
+            </p>
+            <p className="mt-1 text-xs font-medium text-muted">{detail}</p>
+          </>
+        )}
       </div>
     </div>
   );
@@ -102,7 +87,7 @@ export default function StatsStrip({
     : 'No language data yet';
 
   return (
-    <section aria-label="Feed overview" className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+    <section aria-label="Feed overview" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       <StatCard
         icon={TrendingUp}
         label="Trending Repos"
@@ -116,7 +101,7 @@ export default function StatsStrip({
         label="Tech News"
         value={feedError ? '—' : newsCount}
         detail={feedError ? 'Unavailable' : 'Top stories on Hacker News'}
-        accent="pink"
+        accent="coral"
         loading={feedLoading}
       />
       <StatCard
@@ -124,7 +109,7 @@ export default function StatsStrip({
         label="Saved Bookmarks"
         value={bookmarksError ? '—' : bookmarksCount}
         detail={bookmarksError ? 'Unavailable' : bookmarkDetail}
-        accent="indigo"
+        accent="yellow"
         loading={bookmarksLoading}
       />
       <StatCard
@@ -132,10 +117,10 @@ export default function StatsStrip({
         label="Top Language"
         value={feedError ? '—' : languageValue}
         detail={feedError ? 'Unavailable' : languageDetail}
-        accent="yellow"
+        accent="navy"
+        valueClassName="text-lg sm:text-2xl"
         loading={feedLoading}
       />
     </section>
   );
 }
-

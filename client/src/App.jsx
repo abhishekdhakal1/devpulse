@@ -25,7 +25,7 @@ import { BookmarksPanel, NewsPanel, ReposPanel } from './components/Panels.jsx';
 const SEARCH_PLACEHOLDERS = {
   repos: 'Search repos by name, language, topic…',
   news: 'Search news by title, author, domain…',
-  bookmarks: 'Search bookmarks by title, language, author…',
+  bookmarks: 'Search bookmarks by title, author…',
 };
 
 const EMPTY_FEED_META = {
@@ -46,17 +46,15 @@ function sanitizeBookmarkEntry(raw) {
 function BackgroundDecor() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="dp-grid-bg absolute inset-0 opacity-50" />
-      {/* Playful Sidebar Background */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-80 bg-[#FFD93D] opacity-[0.07]" />
-      <div className="absolute -left-20 top-[-10rem] h-[40rem] w-[40rem] rounded-full bg-[#FFD93D]/15 blur-[120px]" />
-      <div className="absolute -right-20 top-[10rem] h-[30rem] w-[30rem] rounded-full bg-[#4D77FF]/10 blur-[120px]" />
+      <div className="absolute -left-28 top-[-9rem] h-[30rem] w-[30rem] rounded-full bg-sun/20 blur-[110px]" />
+      <div className="absolute -right-24 top-24 h-[26rem] w-[26rem] rounded-full bg-brand/10 blur-[110px]" />
+      <div className="absolute bottom-[-10rem] left-1/2 h-[22rem] w-[34rem] -translate-x-1/2 rounded-full bg-coral/10 blur-[120px]" />
     </div>
   );
 }
 
 const PANEL_FOCUS_CLASS =
-  'rounded-[2.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77FF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F4F7FE]';
+  'rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas';
 
 export default function App() {
   const { toasts, addToast, dismissToast } = useToasts();
@@ -479,12 +477,12 @@ export default function App() {
 
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-400 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand focus:px-3.5 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
 
-      <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 sm:px-6 lg:px-8">
         <Header
           status={feedStatus}
           fetchedAt={feedMeta.fetchedAt}
@@ -513,14 +511,14 @@ export default function App() {
           {showNotice ? (
             <div
               role="status"
-              className="mt-5 flex items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3 text-sm text-amber-100/90"
+              className="mt-5 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
             >
-              <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+              <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <div className="min-w-0">
-                <p className="font-medium text-amber-100">
+                <p className="font-semibold text-amber-900">
                   {feedMeta.stale ? 'Showing cached data' : 'Some sources could not be refreshed'}
                 </p>
-                <p className="mt-0.5 text-[13px] leading-relaxed text-amber-100/70">
+                <p className="mt-0.5 text-[13px] leading-relaxed text-amber-800">
                   {noticeMessages.join(' ') || 'Data may be slightly out of date.'}
                 </p>
               </div>
@@ -529,7 +527,7 @@ export default function App() {
 
           <section
             aria-label="Feed controls"
-            className="mt-6 flex flex-col gap-4 sm:mt-8 lg:flex-row lg:items-end lg:justify-between"
+            className="mt-8 flex flex-col gap-3 rounded-3xl border border-line bg-white/85 p-3 shadow-card backdrop-blur-md lg:flex-row lg:items-center lg:justify-between"
           >
             <Tabs activeTab={activeTab} onChange={setActiveTab} counts={tabCounts} />
             <SearchBar
@@ -613,13 +611,49 @@ export default function App() {
           </div>
         </main>
 
-        <footer className="border-t border-slate-800/70 py-6 text-xs text-slate-500">
-          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
-            <p>DevPulse · Developer News &amp; GitHub Trends</p>
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span>Data from GitHub &amp; Hacker News</span>
-              <span aria-hidden="true">·</span>
-              <span>Cached for 5 minutes</span>
+        <footer className="border-t border-line py-6 text-xs font-medium text-muted">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <p>
+                <span className="font-bold text-ink">DevPulse</span>
+                <span className="mx-1.5 text-slate-300">·</span>
+                Developer News &amp; GitHub Trends
+              </p>
+              <p>
+                Developed by{' '}
+                <a
+                  href="https://github.com/abhishekdhakal1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-ink transition-colors hover:text-brand"
+                >
+                  Abhishek Dhakal
+                </a>
+                <span className="mx-1.5 text-slate-300">·</span>
+                <a
+                  href="https://github.com/abhishekdhakal1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-brand"
+                >
+                  GitHub
+                </a>
+                <span className="mx-1.5 text-slate-300">·</span>
+                <a
+                  href="https://linkedin.com/in/abhishekdhakal1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-brand"
+                >
+                  LinkedIn
+                </a>
+              </p>
+            </div>
+            <p className="sm:text-right">
+              Data from GitHub &amp; Hacker News
+              <span className="mx-1.5 hidden text-slate-300 sm:inline">·</span>
+              <br className="sm:hidden" />
+              Cached for 5 minutes
             </p>
           </div>
         </footer>

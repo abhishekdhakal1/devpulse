@@ -2,8 +2,6 @@ import { ArrowUpRight, Clock, Flame, Globe, MessageSquare } from 'lucide-react';
 import BookmarkButton from './BookmarkButton.jsx';
 import {
   formatCompact,
-  formatFullDate,
-  formatNumber,
   formatRelativeTime,
   getDomain,
   safeHttpUrl,
@@ -12,10 +10,10 @@ import {
 } from '../utils.js';
 
 function rankTone(rank) {
-  if (rank === 1) return 'text-[#FFD93D]';
-  if (rank === 2) return 'text-[#4D77FF]';
-  if (rank === 3) return 'text-[#FF6B6B]';
-  return 'text-slate-200';
+  if (rank === 1) return 'border-yellow-200 bg-sun-soft text-amber-700';
+  if (rank === 2) return 'border-blue-100 bg-brand-soft text-brand';
+  if (rank === 3) return 'border-red-100 bg-coral-soft text-coral';
+  return 'border-line bg-canvas text-muted';
 }
 
 export default function NewsCard({
@@ -44,19 +42,19 @@ export default function NewsCard({
   const comments = Number.isFinite(Number(item.comments)) ? Number(item.comments) : 0;
 
   return (
-    <article className="group relative flex gap-4 overflow-hidden rounded-[2.5rem] border border-white bg-white/70 p-5 shadow-xl shadow-slate-200/40 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-2xl sm:gap-6 sm:p-7">
-      <div aria-hidden="true" className="flex w-10 shrink-0 flex-col items-center pt-1 sm:w-12">
-        <span className={`text-2xl font-black leading-none sm:text-3xl ${rankTone(rank)}`}>
+    <article className="group relative overflow-hidden rounded-3xl border border-line bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-100 hover:shadow-card-hover sm:p-6">
+      <div className="flex items-start gap-4">
+        <span
+          aria-hidden="true"
+          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border font-mono text-sm font-bold ${rankTone(rank)}`}
+        >
           {String(rank).padStart(2, '0')}
         </span>
-        <span className="mt-4 h-full w-1.5 rounded-full bg-slate-100" />
-      </div>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-start gap-4">
+        <div className="flex min-w-0 flex-1 items-start gap-3">
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-black uppercase tracking-wider text-slate-400">
-              <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-1 text-[#4D77FF]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-semibold text-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-brand">
                 <Globe aria-hidden="true" className="h-3.5 w-3.5" />
                 {domain}
               </span>
@@ -66,18 +64,16 @@ export default function NewsCard({
                   {timeLabel}
                 </span>
               ) : null}
-              {author ? (
-                <span>By {author}</span>
-              ) : null}
+              {author ? <span>By {author}</span> : null}
             </div>
 
-            <h3 className="mt-3 min-w-0 wrap-anywhere text-lg font-black leading-tight text-[#2D3142] sm:text-xl">
+            <h3 className="mt-2.5 min-w-0 wrap-anywhere text-lg font-extrabold leading-snug text-ink sm:text-xl">
               {articleHref ? (
                 <a
                   href={articleHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#4D77FF]"
+                  className="transition-colors hover:text-brand"
                 >
                   {title}
                 </a>
@@ -87,7 +83,7 @@ export default function NewsCard({
             </h3>
 
             {snippet ? (
-              <p className="mt-3 line-clamp-3 text-sm font-bold leading-relaxed text-slate-500">
+              <p className="mt-2.5 line-clamp-3 text-sm font-medium leading-relaxed text-slate-500">
                 {snippet}
               </p>
             ) : null}
@@ -102,32 +98,41 @@ export default function NewsCard({
             itemLabel={truncateText(title, 60)}
           />
         </div>
+      </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-black text-slate-400">
-          <span className="inline-flex items-center gap-1.5">
-            <Flame aria-hidden="true" className="h-4 w-4 text-[#FF6B6B]" />
-            {formatCompact(score)} <span className="text-slate-300">pts</span>
-          </span>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 pl-0 text-xs font-semibold text-muted sm:pl-14">
+        <span className="inline-flex items-center gap-1.5">
+          <Flame aria-hidden="true" className="h-4 w-4 text-coral" />
+          <span className="text-ink/80">{formatCompact(score)}</span> pts
+        </span>
 
-          <span className="inline-flex items-center gap-1.5">
-            <MessageSquare aria-hidden="true" className="h-4 w-4 text-[#4D77FF]" />
-            {formatCompact(comments)} <span className="text-slate-300">msg</span>
-          </span>
+        <span className="inline-flex items-center gap-1.5">
+          <MessageSquare aria-hidden="true" className="h-4 w-4 text-brand" />
+          <span className="text-ink/80">{formatCompact(comments)}</span> comments
+        </span>
 
-          {articleHref ? (
-            <a
-              href={articleHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-auto inline-flex items-center gap-1.5 text-xs font-black text-[#4D77FF] transition-all hover:gap-2"
-            >
-              Read More
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </a>
-          ) : null}
-        </div>
+        {articleHref ? (
+          <a
+            href={articleHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-brand transition-all hover:gap-1.5"
+          >
+            Read more
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </a>
+        ) : hnHref ? (
+          <a
+            href={hnHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto inline-flex items-center gap-1 text-xs font-bold text-brand transition-all hover:gap-1.5"
+          >
+            Discuss on HN
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          </a>
+        ) : null}
       </div>
     </article>
   );
 }
-

@@ -36,5 +36,5 @@ server/bookmarks.json.corrupt-*
 opencode.jsonc
 .opencode/
 
-# Assets
-ui.png
+# Local design references (kept out of version control)
+reference/

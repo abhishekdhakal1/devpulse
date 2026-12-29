@@ -55,7 +55,7 @@ export function ReposPanel({
   }
 
   return (
-    <ul className="grid gap-6 md:grid-cols-2">
+    <ul className="grid gap-5 md:grid-cols-2">
       {entries.map(({ item, rank }, index) => (
         <li
           key={item.id}
@@ -174,14 +174,12 @@ export function BookmarksPanel({
     notice && typeof notice === 'string' ? (
       <div
         role="status"
-        className="mb-4 flex items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-4 py-3 text-sm text-amber-100/90"
+        className="mb-4 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
       >
-        <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+        <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
         <div className="min-w-0">
-          <p className="font-medium text-amber-100">Couldn’t refresh bookmarks</p>
-          <p className="mt-0.5 wrap-anywhere text-[13px] leading-relaxed text-amber-100/70">
-            {notice}
-          </p>
+          <p className="font-semibold text-amber-900">Couldn’t refresh bookmarks</p>
+          <p className="mt-0.5 wrap-anywhere text-[13px] leading-relaxed text-amber-800">{notice}</p>
         </div>
       </div>
     ) : null;
@@ -195,22 +193,22 @@ export function BookmarksPanel({
           title="No saved bookmarks yet"
           message="Tap the bookmark button on any repo or story and it will be saved here for quick access later."
         >
-        <button
-          type="button"
-          onClick={onBrowseRepos}
-          className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#4D77FF] px-5 text-xs font-black text-white shadow-lg shadow-blue-200 transition hover:scale-105"
-        >
-          <TrendingUp aria-hidden="true" className="h-4 w-4" />
-          Browse Repos
-        </button>
-        <button
-          type="button"
-          onClick={onBrowseNews}
-          className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#FF6B6B] px-5 text-xs font-black text-white shadow-lg shadow-red-200 transition hover:scale-105"
-        >
-          <Newspaper aria-hidden="true" className="h-4 w-4" />
-          Browse News
-        </button>
+          <button
+            type="button"
+            onClick={onBrowseRepos}
+            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-brand px-5 text-sm font-semibold text-white shadow-md shadow-blue-200/60 transition hover:bg-[#3f67ee] active:scale-95"
+          >
+            <TrendingUp aria-hidden="true" className="h-4 w-4" />
+            Browse Repos
+          </button>
+          <button
+            type="button"
+            onClick={onBrowseNews}
+            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-coral px-5 text-sm font-semibold text-white shadow-md shadow-red-200/60 transition hover:bg-[#f25a5a] active:scale-95"
+          >
+            <Newspaper aria-hidden="true" className="h-4 w-4" />
+            Browse News
+          </button>
         </EmptyState>
       </>
     );

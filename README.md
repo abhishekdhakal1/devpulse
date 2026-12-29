@@ -1,6 +1,6 @@
 # DevPulse — Developer News & GitHub Trend Tracker
 
-DevPulse is a full-stack developer dashboard that brings trending GitHub repositories and top Hacker News stories into one dark-themed interface. Browse the **Trending Repos**, **Tech News**, and **Saved Bookmarks** tabs, search live across all of them, and bookmark items with one click — bookmarks persist server-side in a local JSON file.
+DevPulse is a full-stack developer dashboard that brings trending GitHub repositories and top Hacker News stories into one clean, light-themed interface. The soft pale-blue canvas, navy typography, and yellow, blue, and coral accents are borrowed from the design reference mockup. Browse the **Trending Repos**, **Tech News**, and **Saved Bookmarks** tabs, search live across all of them, and bookmark items with one click — bookmarks persist server-side in a local JSON file.
 
 ## Tech Stack
 
@@ -27,7 +27,7 @@ No database, API keys, or external services beyond the public GitHub and Hacker 
 - **Resilient feed** — per-source in-memory cache (5 min TTL), manual refresh (`?refresh=1`) that bypasses cache, in-flight request deduplication, 15 s failure cooldown when stale data exists, stale-if-error fallback, and 10 s upstream timeouts.
 - **Clear states** — loading skeletons, retryable error panels, empty and no-search-match states, a cached/partial-data notice banner, and auto-dismissing toasts (success, warning, error, info).
 - **Live header and stats** — status pill with relative "last updated" time (ticks every 30 s), refresh button, and overview cards for repo count, news count, bookmark breakdown, and top language.
-- **Dark, responsive UI** — mobile-first layout, accessible tabs/panels, skip-to-content link, focus rings, reduced-motion support, safe external links (`noopener noreferrer`), and avatars with initials fallback.
+- **Clean, light UI** — pale blue canvas, navy ink, yellow/blue/coral accents, rounded white cards with soft shadows, mobile-first layout, accessible tabs/panels, skip-to-content link, focus rings, reduced-motion support, safe external links (`noopener noreferrer`), and avatars with initials fallback.
 
 ## Architecture
 
@@ -53,7 +53,7 @@ devpulse-app/
 ├── README.md
 ├── client/
 │   ├── .env.example          # Optional VITE_API_URL
-│   ├── index.html            # Dark document shell, inline SVG favicon
+│   ├── index.html            # Light document shell, inline SVG favicon
 │   ├── package.json
 │   ├── vite.config.js        # React + Tailwind plugins, /api proxy, ports 5173/4173
 │   └── src/
@@ -86,7 +86,7 @@ devpulse-app/
     └── package-lock.json
 ```
 
-`node_modules/` and `client/dist/` are generated and ignored by git. `server/bookmarks.json` is intentionally tracked.
+`node_modules/` and `client/dist/` are generated and ignored by git. `reference/` holds local design-reference images (like `ui.png`) and is also gitignored so it is never pushed. `server/bookmarks.json` is intentionally tracked.
 
 ## Prerequisites
 

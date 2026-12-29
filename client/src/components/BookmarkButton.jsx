@@ -25,11 +25,11 @@ export default function BookmarkButton({
       aria-label={saved ? `Remove ${itemLabel} from bookmarks` : `Bookmark ${itemLabel}`}
       title={title}
       className={[
-        'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300 shadow-sm',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77FF]',
+        'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 shadow-sm',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40',
         saved
-          ? 'border-blue-100 bg-blue-50 text-[#4D77FF] hover:bg-blue-100 hover:scale-110'
-          : 'border-slate-100 bg-white text-slate-300 hover:border-blue-200 hover:text-[#4D77FF] hover:scale-110',
+          ? 'border-blue-100 bg-brand-soft text-brand hover:border-blue-200 hover:bg-blue-100'
+          : 'border-line bg-white text-slate-400 hover:border-blue-200 hover:bg-brand-soft hover:text-brand',
         pending ? 'cursor-wait opacity-70' : '',
         disabled && !pending ? 'cursor-not-allowed opacity-50' : '',
         !isDisabled ? 'active:scale-95' : '',
@@ -37,10 +37,10 @@ export default function BookmarkButton({
     >
       <Icon
         aria-hidden="true"
-        className={`h-5 w-5 ${pending ? 'animate-spin' : ''} ${
-          saved && !pending ? 'fill-[#4D77FF]/10' : ''
+        className={`h-[18px] w-[18px] ${pending ? 'animate-spin' : ''} ${
+          saved && !pending ? 'fill-brand/10' : ''
         }`}
-        strokeWidth={2.5}
+        strokeWidth={2.4}
       />
     </button>
   );

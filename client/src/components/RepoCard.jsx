@@ -18,9 +18,11 @@ function splitFullName(fullName) {
 
 function rankBadgeClass(rank) {
   const base =
-    'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md border px-1.5 font-mono text-[10px] font-semibold';
-  if (rank <= 3) return `${base} border-emerald-500/40 bg-emerald-500/10 text-emerald-300`;
-  return `${base} border-slate-700/70 bg-slate-800/70 text-slate-400`;
+    'inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-lg border px-2 font-mono text-[11px] font-bold';
+  if (rank === 1) return `${base} border-yellow-200 bg-sun-soft text-amber-700`;
+  if (rank === 2) return `${base} border-blue-100 bg-brand-soft text-brand`;
+  if (rank === 3) return `${base} border-red-100 bg-coral-soft text-coral`;
+  return `${base} border-line bg-canvas text-muted`;
 }
 
 export default function RepoCard({
@@ -44,7 +46,7 @@ export default function RepoCard({
   const topics = Array.isArray(repo.topics)
     ? repo.topics.filter((topic) => typeof topic === 'string' && topic.trim())
     : [];
-  const visibleTopics = topics.slice(0, 4);
+  const visibleTopics = topics.slice(0, 3);
   const extraTopics = topics.length - visibleTopics.length;
 
   const language = typeof repo.language === 'string' && repo.language.trim() ? repo.language.trim() : null;
@@ -54,38 +56,38 @@ export default function RepoCard({
   const updatedAt = repo.pushedAt || repo.updatedAt;
   const updatedLabel = formatRelativeTime(updatedAt);
   const updatedTitle = formatFullDate(updatedAt);
+  const openIssues = Number.isFinite(Number(repo.openIssues)) ? Number(repo.openIssues) : 0;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-white bg-white/70 p-6 shadow-xl shadow-slate-200/40 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:bg-white hover:shadow-2xl hover:shadow-slate-300/50 sm:p-8">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-card-hover sm:p-6">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#FFD93D]/10 blur-3xl transition-opacity duration-700 group-hover:opacity-100"
+        className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-sun/10 blur-2xl transition-transform duration-500 group-hover:scale-125"
       />
 
-      <div className="flex items-start gap-4">
-        <Avatar src={repo.avatarUrl} name={owner || fullName} />
+      <div className="relative flex items-start gap-3.5">
+        <Avatar src={repo.avatarUrl} name={owner || fullName} className="h-12 w-12" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-lg bg-slate-100 px-2 font-black text-slate-500 text-[10px]">
-              #{rank}
-            </span>
+            <span className={rankBadgeClass(rank)}>#{rank}</span>
             {owner ? (
-              <span className="text-xs font-black uppercase tracking-wider text-slate-400">
+              <span className="truncate text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                 {owner}
               </span>
             ) : null}
           </div>
-          <h3 className="mt-2 min-w-0 wrap-anywhere text-xl font-black leading-tight text-[#2D3142]">
+          <h3 className="mt-1.5 min-w-0 wrap-anywhere text-lg font-extrabold leading-snug text-ink sm:text-xl">
             {href ? (
               <a
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-[#4D77FF]"
+                title={updatedTitle || undefined}
+                className="transition-colors hover:text-brand"
               >
                 {ownerPart ? (
                   <>
-                    <span className="font-bold text-slate-300">{ownerPart}/</span>
+                    <span className="font-semibold text-muted">{ownerPart}/</span>
                     {namePart}
                   </>
                 ) : (
@@ -108,15 +110,33 @@ export default function RepoCard({
       </div>
 
       <p
-        className={`mt-4 line-clamp-3 text-sm font-bold leading-relaxed ${
-          hasDescription ? 'text-slate-500' : 'italic text-slate-300'
+        className={`mt-3 line-clamp-3 text-sm font-medium leading-relaxed ${
+          hasDescription ? 'text-slate-500' : 'italic text-slate-400'
         }`}
       >
         {description}
       </p>
 
-      <div className="mt-auto pt-6">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-black text-slate-400">
+      {visibleTopics.length > 0 ? (
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {visibleTopics.map((topic) => (
+            <span
+              key={topic}
+              className="rounded-full bg-canvas px-2.5 py-1 text-[11px] font-semibold text-slate-500"
+            >
+              #{topic}
+            </span>
+          ))}
+          {extraTopics > 0 ? (
+            <span className="rounded-full bg-canvas px-2.5 py-1 text-[11px] font-semibold text-muted">
+              +{extraTopics}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="mt-auto pt-5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-muted">
           {language ? (
             <span className="inline-flex items-center gap-1.5">
               <span
@@ -127,8 +147,8 @@ export default function RepoCard({
               {language}
             </span>
           ) : null}
-          <span className="inline-flex items-center gap-1.5 text-slate-500">
-            <Star aria-hidden="true" className="h-4 w-4 text-[#FFD93D]" />
+          <span className="inline-flex items-center gap-1.5 text-ink/80">
+            <Star aria-hidden="true" className="h-4 w-4 fill-amber-300 text-amber-400" />
             {formatCompact(repo.stars)}
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -136,23 +156,33 @@ export default function RepoCard({
             {formatCompact(repo.forks)}
           </span>
           {updatedLabel ? (
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1.5" title={updatedTitle || undefined}>
               <Clock aria-hidden="true" className="h-4 w-4" />
               {updatedLabel}
             </span>
           ) : null}
         </div>
 
-        <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-100 pt-5">
-          <span className="min-w-0 truncate text-[11px] font-black uppercase tracking-widest text-slate-300">
-            {fullName}
+        <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
+          <span className="inline-flex min-w-0 items-center gap-1.5 truncate text-[11px] font-semibold text-muted">
+            {license ? (
+              <>
+                <Scale aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                {license}
+              </>
+            ) : (
+              <>
+                <CircleDot aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                {formatNumber(openIssues)} open issues
+              </>
+            )}
           </span>
           {href ? (
             <a
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-black text-[#4D77FF] transition-all hover:gap-2"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand transition-all hover:gap-1.5"
             >
               Explore
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

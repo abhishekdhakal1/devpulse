@@ -4,19 +4,19 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
 const TOAST_STYLES = {
   success: {
     icon: CircleCheck,
-    tone: 'bg-green-50 text-green-600 border-green-100',
+    accent: 'bg-emerald-50 text-emerald-600',
   },
   error: {
     icon: CircleAlert,
-    tone: 'bg-red-50 text-red-600 border-red-100',
+    accent: 'bg-red-50 text-coral',
   },
   warning: {
     icon: TriangleAlert,
-    tone: 'bg-yellow-50 text-yellow-700 border-yellow-100',
+    accent: 'bg-amber-50 text-amber-600',
   },
   info: {
     icon: Info,
-    tone: 'bg-blue-50 text-blue-600 border-blue-100',
+    accent: 'bg-brand-soft text-brand',
   },
 };
 
@@ -33,15 +33,24 @@ function Toast({ toast, onDismiss }) {
   return (
     <div
       role={toast.type === 'error' ? 'alert' : undefined}
-      className={`animate-toast-in pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-[1.5rem] border bg-white/95 px-5 py-4 shadow-2xl shadow-slate-300/50 backdrop-blur-md ${styles.tone}`}
+      className={`animate-toast-in pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border bg-white px-4 py-3.5 shadow-xl shadow-slate-300/40 ${
+        toast.type === 'error' ? 'border-red-100' : 'border-line'
+      }`}
     >
-      <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2.5} />
-      <p className="min-w-0 flex-1 break-words text-sm font-black text-slate-600">{toast.message}</p>
+      <span
+        aria-hidden="true"
+        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${styles.accent}`}
+      >
+        <Icon className="h-4 w-4" strokeWidth={2.4} />
+      </span>
+      <p className="min-w-0 flex-1 self-center break-words text-sm font-semibold text-ink">
+        {toast.message}
+      </p>
       <button
         type="button"
         onClick={() => onDismiss(toast.id)}
         aria-label="Dismiss"
-        className="-mr-1 shrink-0 rounded-xl p-1.5 transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/10"
+        className="-mr-1 shrink-0 rounded-lg p-1.5 text-muted transition hover:bg-canvas hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
       >
         <X aria-hidden="true" className="h-4 w-4" />
       </button>

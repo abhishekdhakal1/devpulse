@@ -6,12 +6,22 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
 
-  --color-canvas: #F4F7FE;
-  --color-sidebar: #FFD93D;
-  --color-text-main: #2D3142;
-  --color-accent-blue: #4D77FF;
-  --color-accent-pink: #FF6B6B;
-  --color-accent-yellow: #FFD93D;
+  /* Palette borrowed from the reference mockup: pale blue canvas, navy ink,
+     warm yellow, friendly blue and coral accents. */
+  --color-canvas: #f4f7fe;
+  --color-surface: #ffffff;
+  --color-ink: #2d3142;
+  --color-muted: #7a8299;
+  --color-line: #e4eaf5;
+  --color-brand: #4d77ff;
+  --color-brand-soft: #eef3ff;
+  --color-sun: #ffd93d;
+  --color-sun-soft: #fff8db;
+  --color-coral: #ff6b6b;
+  --color-coral-soft: #fff0f0;
+
+  --shadow-card: 0 18px 40px -24px rgb(45 49 66 / 0.25), 0 2px 8px rgb(45 49 66 / 0.04);
+  --shadow-card-hover: 0 24px 48px -24px rgb(77 119 255 / 0.28), 0 4px 12px rgb(45 49 66 / 0.06);
 
   --animate-toast-in: dp-toast-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fade-up: dp-fade-up 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -64,21 +74,20 @@
   body {
     margin: 0;
     background-color: var(--color-canvas);
-    color: var(--color-text-main);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    background-image: none;
   }
 
   ::selection {
-    background-color: var(--color-accent-blue);
-    color: white;
+    background-color: var(--color-sun);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-blue);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 
@@ -92,7 +101,7 @@
   }
 }
 
-/* Thin scrollbars */
+/* Thin, light scrollbars */
 * {
   scrollbar-width: thin;
   scrollbar-color: #cbd5e1 transparent;
@@ -117,20 +126,12 @@
   background-color: #94a3b8;
 }
 
-/* Subtle grid backdrop */
-.dp-grid-bg {
-  background-image:
-    linear-gradient(to right, rgb(0 0 0 / 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(0 0 0 / 0.02) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-/* Shimmering skeleton block */
+/* Soft shimmering skeleton block */
 .dp-skeleton {
   position: relative;
   overflow: hidden;
-  background-color: rgb(226 232 240 / 0.5);
-  border-radius: 1rem;
+  background-color: #e8eef9;
+  border-radius: 0.75rem;
 }
 
 .dp-skeleton::after {
@@ -138,7 +139,7 @@
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background-image: linear-gradient(90deg, transparent, rgb(148 163 184 / 0.09), transparent);
+  background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
   animation: dp-shimmer 1.6s ease-in-out infinite;
 }
 
