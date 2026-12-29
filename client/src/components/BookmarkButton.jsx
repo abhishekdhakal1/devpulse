@@ -25,21 +25,22 @@ export default function BookmarkButton({
       aria-label={saved ? `Remove ${itemLabel} from bookmarks` : `Bookmark ${itemLabel}`}
       title={title}
       className={[
-        'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-all duration-200',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950',
+        'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300 shadow-sm',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77FF]',
         saved
-          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:border-emerald-400/60 hover:bg-emerald-500/25'
-          : 'border-slate-700/80 bg-slate-800/60 text-slate-400 hover:border-emerald-500/40 hover:bg-slate-800 hover:text-emerald-300',
+          ? 'border-blue-100 bg-blue-50 text-[#4D77FF] hover:bg-blue-100 hover:scale-110'
+          : 'border-slate-100 bg-white text-slate-300 hover:border-blue-200 hover:text-[#4D77FF] hover:scale-110',
         pending ? 'cursor-wait opacity-70' : '',
-        disabled && !pending ? 'cursor-not-allowed opacity-50 hover:border-slate-700/80 hover:bg-slate-800/60 hover:text-slate-400' : '',
+        disabled && !pending ? 'cursor-not-allowed opacity-50' : '',
         !isDisabled ? 'active:scale-95' : '',
       ].join(' ')}
     >
       <Icon
         aria-hidden="true"
-        className={`h-4 w-4 ${pending ? 'animate-spin motion-reduce:animate-none' : ''} ${
-          saved && !pending ? 'fill-emerald-400/25' : ''
+        className={`h-5 w-5 ${pending ? 'animate-spin' : ''} ${
+          saved && !pending ? 'fill-[#4D77FF]/10' : ''
         }`}
+        strokeWidth={2.5}
       />
     </button>
   );

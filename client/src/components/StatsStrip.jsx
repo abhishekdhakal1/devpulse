@@ -2,57 +2,56 @@ import { Bookmark, Code2, Newspaper, TrendingUp } from 'lucide-react';
 import { formatCompact, getLanguageColor } from '../utils.js';
 
 const ACCENTS = {
-  emerald: {
-    icon: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
-    glow: 'from-emerald-500/[0.08]',
-  },
-  cyan: {
-    icon: 'border-cyan-500/25 bg-cyan-500/10 text-cyan-300',
-    glow: 'from-cyan-500/[0.08]',
-  },
   blue: {
-    icon: 'border-blue-500/25 bg-blue-500/10 text-blue-300',
-    glow: 'from-blue-500/[0.08]',
+    icon: 'bg-blue-50 text-blue-500 border-blue-100',
+    glow: 'from-blue-500/5',
   },
-  amber: {
-    icon: 'border-amber-500/25 bg-amber-500/10 text-amber-300',
-    glow: 'from-amber-500/[0.08]',
+  pink: {
+    icon: 'bg-pink-50 text-pink-500 border-pink-100',
+    glow: 'from-pink-500/5',
+  },
+  indigo: {
+    icon: 'bg-indigo-50 text-indigo-500 border-indigo-100',
+    glow: 'from-indigo-500/5',
+  },
+  yellow: {
+    icon: 'bg-yellow-50 text-yellow-600 border-yellow-100',
+    glow: 'from-yellow-500/5',
   },
 };
 
-function StatCard({ icon: Icon, label, value, detail, accent = 'emerald', loading = false }) {
-  const tone = ACCENTS[accent] ?? ACCENTS.emerald;
+function StatCard({ icon: Icon, label, value, detail, accent = 'blue', loading = false }) {
+  const tone = ACCENTS[accent] ?? ACCENTS.blue;
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/55 p-4 backdrop-blur-sm transition-colors duration-300 hover:border-slate-700 sm:p-5">
+    <div className="group relative overflow-hidden rounded-[2rem] border border-white bg-white/70 p-5 shadow-xl shadow-slate-200/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-200/60 sm:p-6">
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${tone.glow} via-transparent to-transparent`}
       />
-      <div className="relative flex items-start justify-between gap-3">
+      <div className="relative flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-[11px] sm:tracking-[0.14em]">
+          <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">
             {label}
           </p>
           {loading ? (
             <>
-              <span className="dp-skeleton mt-2 block h-6 w-16 rounded-lg sm:h-7 sm:w-20" aria-hidden="true" />
-              <span className="dp-skeleton mt-2 block h-3 w-24 rounded sm:w-28" aria-hidden="true" />
-              <span className="sr-only">Loading {label.toLowerCase()}…</span>
+              <span className="dp-skeleton mt-2 block h-8 w-16" aria-hidden="true" />
+              <span className="dp-skeleton mt-2 block h-4 w-28" aria-hidden="true" />
             </>
           ) : (
             <>
-              <p className="mt-1.5 break-words text-xl font-bold tracking-tight text-slate-50 sm:text-2xl">
+              <p className="mt-2 break-words text-2xl font-black tracking-tight text-[#2D3142] sm:text-3xl">
                 {value}
               </p>
-              <p className="mt-1 text-[11px] leading-snug text-slate-400 sm:text-xs">{detail}</p>
+              <p className="mt-1 text-xs font-bold text-slate-400">{detail}</p>
             </>
           )}
         </div>
         <span
           aria-hidden="true"
-          className={`hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border sm:inline-flex ${tone.icon}`}
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-110 ${tone.icon}`}
         >
-          <Icon className="h-5 w-5" />
+          <Icon className="h-6 w-6" strokeWidth={2.5} />
         </span>
       </div>
     </div>
@@ -86,10 +85,10 @@ export default function StatsStrip({
         }`;
 
   const languageValue = topLanguage ? (
-    <span className="inline-flex max-w-full items-center gap-1.5 sm:gap-2">
+    <span className="inline-flex max-w-full items-center gap-2">
       <span
         aria-hidden="true"
-        className="h-2.5 w-2.5 shrink-0 rounded-full sm:h-3 sm:w-3"
+        className="h-3 w-3 shrink-0 rounded-full"
         style={{ backgroundColor: getLanguageColor(topLanguage.name) }}
       />
       <span className="truncate">{topLanguage.name}</span>
@@ -103,13 +102,13 @@ export default function StatsStrip({
     : 'No language data yet';
 
   return (
-    <section aria-label="Feed overview" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <section aria-label="Feed overview" className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
       <StatCard
         icon={TrendingUp}
         label="Trending Repos"
         value={feedError ? '—' : reposCount}
         detail={feedError ? 'Unavailable' : repoDetail}
-        accent="emerald"
+        accent="blue"
         loading={feedLoading}
       />
       <StatCard
@@ -117,7 +116,7 @@ export default function StatsStrip({
         label="Tech News"
         value={feedError ? '—' : newsCount}
         detail={feedError ? 'Unavailable' : 'Top stories on Hacker News'}
-        accent="cyan"
+        accent="pink"
         loading={feedLoading}
       />
       <StatCard
@@ -125,7 +124,7 @@ export default function StatsStrip({
         label="Saved Bookmarks"
         value={bookmarksError ? '—' : bookmarksCount}
         detail={bookmarksError ? 'Unavailable' : bookmarkDetail}
-        accent="blue"
+        accent="indigo"
         loading={bookmarksLoading}
       />
       <StatCard
@@ -133,9 +132,10 @@ export default function StatsStrip({
         label="Top Language"
         value={feedError ? '—' : languageValue}
         detail={feedError ? 'Unavailable' : languageDetail}
-        accent="amber"
+        accent="yellow"
         loading={feedLoading}
       />
     </section>
   );
 }
+

@@ -46,15 +46,17 @@ function sanitizeBookmarkEntry(raw) {
 function BackgroundDecor() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="dp-grid-bg absolute inset-0" />
-      <div className="absolute -left-40 top-[-10rem] h-[32rem] w-[32rem] rounded-full bg-emerald-500/10 blur-[120px]" />
-      <div className="absolute -right-40 top-[-8rem] h-[30rem] w-[30rem] rounded-full bg-cyan-500/10 blur-[120px]" />
+      <div className="dp-grid-bg absolute inset-0 opacity-50" />
+      {/* Playful Sidebar Background */}
+      <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-80 bg-[#FFD93D] opacity-[0.07]" />
+      <div className="absolute -left-20 top-[-10rem] h-[40rem] w-[40rem] rounded-full bg-[#FFD93D]/15 blur-[120px]" />
+      <div className="absolute -right-20 top-[10rem] h-[30rem] w-[30rem] rounded-full bg-[#4D77FF]/10 blur-[120px]" />
     </div>
   );
 }
 
 const PANEL_FOCUS_CLASS =
-  'rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#070b14]';
+  'rounded-[2.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D77FF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F4F7FE]';
 
 export default function App() {
   const { toasts, addToast, dismissToast } = useToasts();

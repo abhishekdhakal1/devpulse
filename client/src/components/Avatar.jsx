@@ -15,7 +15,7 @@ export default function Avatar({ src, name, className = 'h-11 w-11', textClassNa
   return (
     <span
       aria-hidden="true"
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-700/70 bg-gradient-to-br from-slate-800 to-slate-900 font-semibold text-slate-300 ${className} ${textClassName}`}
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[1.2rem] bg-slate-100 font-black text-slate-400 ${className} ${textClassName}`}
     >
       <span>{getInitials(name)}</span>
       {showImage ? (

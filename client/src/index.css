@@ -6,7 +6,12 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
 
-  --color-canvas: #070b14;
+  --color-canvas: #F4F7FE;
+  --color-sidebar: #FFD93D;
+  --color-text-main: #2D3142;
+  --color-accent-blue: #4D77FF;
+  --color-accent-pink: #FF6B6B;
+  --color-accent-yellow: #FFD93D;
 
   --animate-toast-in: dp-toast-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fade-up: dp-fade-up 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -42,7 +47,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html {
@@ -58,26 +63,22 @@
 
   body {
     margin: 0;
-    background-color: #070b14;
-    color: #e2e8f0;
+    background-color: var(--color-canvas);
+    color: var(--color-text-main);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    background-image:
-      radial-gradient(900px 520px at 12% -8%, rgb(16 185 129 / 0.13), transparent 62%),
-      radial-gradient(1000px 560px at 88% -12%, rgb(56 189 248 / 0.12), transparent 60%),
-      radial-gradient(800px 600px at 50% 110%, rgb(59 130 246 / 0.07), transparent 65%);
-    background-attachment: fixed;
+    background-image: none;
   }
 
   ::selection {
-    background-color: rgb(52 211 153 / 0.3);
-    color: #ecfdf5;
+    background-color: var(--color-accent-blue);
+    color: white;
   }
 
   :focus-visible {
-    outline: 2px solid #34d399;
+    outline: 2px solid var(--color-accent-blue);
     outline-offset: 2px;
   }
 
@@ -91,10 +92,10 @@
   }
 }
 
-/* Thin, dark scrollbars that match the dashboard chrome. */
+/* Thin scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #1e293b transparent;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 ::-webkit-scrollbar {
@@ -107,30 +108,29 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #1e293b;
+  background-color: #cbd5e1;
   border-radius: 9999px;
-  border: 2px solid #070b14;
+  border: 2px solid var(--color-canvas);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #334155;
+  background-color: #94a3b8;
 }
 
-/* Subtle grid backdrop, faded out toward the bottom of the viewport. */
+/* Subtle grid backdrop */
 .dp-grid-bg {
   background-image:
-    linear-gradient(to right, rgb(148 163 184 / 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(148 163 184 / 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgb(0 0 0 / 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.02) 1px, transparent 1px);
   background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 35%, transparent 100%);
 }
 
-/* Shimmering skeleton block used while data loads. */
+/* Shimmering skeleton block */
 .dp-skeleton {
   position: relative;
   overflow: hidden;
-  background-color: rgb(30 41 59 / 0.55);
+  background-color: rgb(226 232 240 / 0.5);
+  border-radius: 1rem;
 }
 
 .dp-skeleton::after {

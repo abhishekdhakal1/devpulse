@@ -35,3 +35,6 @@ server/bookmarks.json.corrupt-*
 # OpenCode local config
 opencode.jsonc
 .opencode/
+
+# Assets
+ui.png

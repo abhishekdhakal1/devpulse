@@ -2,19 +2,19 @@ import { AlertCircle, RefreshCw } from 'lucide-react';
 
 export function EmptyState({ icon: Icon, title, message, actionLabel, onAction, children }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-slate-900/35 px-6 py-14 text-center">
-      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-700/70 bg-slate-800/60 text-slate-400">
-        <Icon aria-hidden="true" className="h-5 w-5" />
+    <div className="flex flex-col items-center justify-center rounded-[2.5rem] border-4 border-dashed border-slate-100 bg-white/50 px-6 py-16 text-center backdrop-blur-sm">
+      <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+        <Icon aria-hidden="true" className="h-7 w-7" />
       </span>
-      <h3 className="mt-4 text-base font-semibold text-slate-100">{title}</h3>
-      <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-slate-400">{message}</p>
+      <h3 className="mt-6 text-xl font-black text-[#2D3142]">{title}</h3>
+      <p className="mt-2 max-w-sm text-sm font-bold text-slate-400 leading-relaxed">{message}</p>
       {children ? (
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">{children}</div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">{children}</div>
       ) : actionLabel && onAction ? (
         <button
           type="button"
           onClick={onAction}
-          className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3.5 text-sm font-medium text-slate-200 transition hover:border-emerald-500/40 hover:bg-slate-800 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
+          className="mt-8 inline-flex h-12 items-center gap-2 rounded-2xl bg-[#4D77FF] px-6 text-sm font-black text-white shadow-lg shadow-blue-200 transition hover:scale-105 active:scale-95"
         >
           {actionLabel}
         </button>
@@ -32,20 +32,20 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col items-center justify-center rounded-2xl border border-rose-500/25 bg-rose-500/[0.06] px-6 py-14 text-center"
+      className="flex flex-col items-center justify-center rounded-[2.5rem] border-4 border-red-50 bg-red-50/50 px-6 py-16 text-center backdrop-blur-sm"
     >
-      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-300">
-        <AlertCircle aria-hidden="true" className="h-5 w-5" />
+      <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-red-100 text-red-500">
+        <AlertCircle aria-hidden="true" className="h-7 w-7" />
       </span>
-      <h3 className="mt-4 text-base font-semibold text-slate-100">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm leading-relaxed text-slate-400">
+      <h3 className="mt-6 text-xl font-black text-red-600">{title}</h3>
+      <p className="mt-2 max-w-md text-sm font-bold text-red-400 leading-relaxed">
         {message || 'Please check your connection and try again.'}
       </p>
       {onRetry ? (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-500/15 px-4 text-sm font-semibold text-emerald-200 ring-1 ring-emerald-500/30 transition hover:bg-emerald-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
+          className="mt-8 inline-flex h-12 items-center gap-2 rounded-2xl bg-white px-6 text-sm font-black text-red-500 shadow-lg shadow-red-100 ring-1 ring-red-100 transition hover:scale-105 active:scale-95"
         >
           <RefreshCw aria-hidden="true" className="h-4 w-4" />
           {retryLabel}

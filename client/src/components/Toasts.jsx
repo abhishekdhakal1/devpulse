@@ -4,19 +4,19 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
 const TOAST_STYLES = {
   success: {
     icon: CircleCheck,
-    tone: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+    tone: 'bg-green-50 text-green-600 border-green-100',
   },
   error: {
     icon: CircleAlert,
-    tone: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
+    tone: 'bg-red-50 text-red-600 border-red-100',
   },
   warning: {
     icon: TriangleAlert,
-    tone: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+    tone: 'bg-yellow-50 text-yellow-700 border-yellow-100',
   },
   info: {
     icon: Info,
-    tone: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
+    tone: 'bg-blue-50 text-blue-600 border-blue-100',
   },
 };
 
@@ -33,17 +33,17 @@ function Toast({ toast, onDismiss }) {
   return (
     <div
       role={toast.type === 'error' ? 'alert' : undefined}
-      className={`animate-toast-in pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-xl border bg-slate-950/95 px-4 py-3 shadow-xl shadow-black/50 backdrop-blur-md ${styles.tone}`}
+      className={`animate-toast-in pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-[1.5rem] border bg-white/95 px-5 py-4 shadow-2xl shadow-slate-300/50 backdrop-blur-md ${styles.tone}`}
     >
-      <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-      <p className="min-w-0 flex-1 break-words text-sm leading-5 text-slate-100">{toast.message}</p>
+      <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2.5} />
+      <p className="min-w-0 flex-1 break-words text-sm font-black text-slate-600">{toast.message}</p>
       <button
         type="button"
         onClick={() => onDismiss(toast.id)}
-        aria-label="Dismiss notification"
-        className="-mr-1 shrink-0 rounded-md p-1 text-slate-400 transition hover:bg-white/10 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
+        aria-label="Dismiss"
+        className="-mr-1 shrink-0 rounded-xl p-1.5 transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/10"
       >
-        <X aria-hidden="true" className="h-3.5 w-3.5" />
+        <X aria-hidden="true" className="h-4 w-4" />
       </button>
     </div>
   );

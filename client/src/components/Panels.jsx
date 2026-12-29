@@ -55,7 +55,7 @@ export function ReposPanel({
   }
 
   return (
-    <ul className="grid gap-4 md:grid-cols-2">
+    <ul className="grid gap-6 md:grid-cols-2">
       {entries.map(({ item, rank }, index) => (
         <li
           key={item.id}
@@ -122,7 +122,7 @@ export function NewsPanel({
   }
 
   return (
-    <ol className="space-y-3" aria-label="Top Hacker News stories">
+    <ol className="space-y-4" aria-label="Top Hacker News stories">
       {entries.map(({ item, rank }, index) => (
         <li
           key={item.id}
@@ -198,18 +198,18 @@ export function BookmarksPanel({
         <button
           type="button"
           onClick={onBrowseRepos}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 text-sm font-medium text-emerald-200 transition hover:border-emerald-400/50 hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
+          className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#4D77FF] px-5 text-xs font-black text-white shadow-lg shadow-blue-200 transition hover:scale-105"
         >
           <TrendingUp aria-hidden="true" className="h-4 w-4" />
-          Browse Trending Repos
+          Browse Repos
         </button>
         <button
           type="button"
           onClick={onBrowseNews}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3.5 text-sm font-medium text-cyan-200 transition hover:border-cyan-400/50 hover:bg-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+          className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#FF6B6B] px-5 text-xs font-black text-white shadow-lg shadow-red-200 transition hover:scale-105"
         >
           <Newspaper aria-hidden="true" className="h-4 w-4" />
-          Browse Tech News
+          Browse News
         </button>
         </EmptyState>
       </>

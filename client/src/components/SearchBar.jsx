@@ -22,7 +22,7 @@ export default function SearchBar({ value, onChange, placeholder, resultText, in
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
-          className="h-11 w-full rounded-xl border border-slate-800/90 bg-slate-900/70 pl-10 pr-11 text-sm text-slate-100 placeholder:text-slate-500 shadow-inner shadow-black/20 transition focus:border-emerald-500/50 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-400/25 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+          className="h-12 w-full rounded-[1.2rem] border border-white bg-white/70 pl-11 pr-11 text-sm font-bold text-[#2D3142] placeholder:text-slate-400 shadow-lg shadow-slate-200/50 backdrop-blur-md transition-all focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
         />
         {value ? (
           <button
